@@ -3,7 +3,7 @@
 #########################
 
 # base image
-FROM node:26.3.0-alpine3.22 AS builder
+FROM node:26.15.1-alpine3.24 AS builder
 
 # set working directory
 ARG WORK_DIR=/usr/app
@@ -28,7 +28,7 @@ RUN npm run build
 ##################
 
 # base image
-FROM nginxinc/nginx-unprivileged:1.31.2-alpine3.23
+FROM nginxinc/nginx-unprivileged:1.31.11-alpine3.24
 
 # copy nginx configuration file
 COPY nginx.conf /etc/nginx/nginx.conf
